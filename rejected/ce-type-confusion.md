@@ -151,8 +151,8 @@ Any boolean entitlement checked by the kernel via `IOTaskHasEntitlement` or `CEM
 - `com.apple.security.personal-information.addressbook` 
 - `com.apple.security.personal-information.photos-library` 
 - `com.apple.security.personal-information.location`
-- `com.apple.security.files.downloads.*` 
--
+- `com.apple.security.files.downloads.*`
+  
 ### 2. macOS App Store as primary attack surface 
 
 Sandboxing on macOS is not mandatory for general software distribution; it is specifically and only required for Mac App Store distribution. **The only reason all the following criteria do not apply is that the App Store's notarization process recognizes the `<integer>1</integer>` payload as invalid and does not allow Mac App Store app publishing.** 
@@ -164,7 +164,14 @@ Sandboxing on macOS is not mandatory for general software distribution; it is sp
 
 The iOS App Store process from store to device for a malicious application is mitigated by `installd`'s provisioning profile validation, which performs a DER-level type-strict subset check (`CEContextIsSubset`) at install time. That said, the iOS kernel has the identical enforcement gap. Worth noting that `installd`'s `CEContextIsSubset` performs a strict comparison (`cmp w22, w23`) on `CEType` values (`3` not equal to `5`), and this single ARM instruction protects iOS from this bug.
 
-## Proof of concept
+### Ineligibility criteria
 
+Apple's main points are that macOS sandboxing is optional and mandatory only on App Store-downloaded apps, and that thenotarization and publishing processes caught the integer payload on the entitlement `.plist` file as _non-compliant_, which shows the non-security-focused reason for the automatic notarization denial. The additional `installd` check on iOS was the final decision maker for the Apple Security Bounty's team.
+
+### LLM usage disclaimer
+
+The core idea, initial reverse engineering and PoC were human-made, and all tooling, final PoC and variants search and analysis was done by Opus 4.7 . Spent human time was about 320 hours, and LLM operational spent time was about 60 hours.
+
+## Proof of concept
 
 <a href="https://youtu.be/mmO6KyRfs5I"><img width="766" height="533" alt="Screenshot 2026-07-13 at 4 04 35 PM" src="https://github.com/user-attachments/assets/cf23b1cf-fa91-4a9d-a4c8-5a292fb63e02" /></a>
