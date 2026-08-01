@@ -174,4 +174,4 @@ The core idea, initial reverse engineering and PoC were human-made, and all tool
 
 ## Proof of concept
 
-<a href="https://youtu.be/mmO6KyRfs5I"><img width="766" height="533" alt="Screenshot 2026-07-13 at 4 04 35 PM" src="https://github.com/user-attachments/assets/cf23b1cf-fa91-4a9d-a4c8-5a292fb63e02" /></a>
+<a href="https://youtu.be/mmO6KyRfs5I"><img width="766" height="533" src="https://github.com/user-attachments/assets/cf23b1cf-fa91-4a9d-a4c8-5a292fb63e02" /></a>
